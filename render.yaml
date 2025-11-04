@@ -1,0 +1,21 @@
+
+services:
+  - type: web
+    name: iracing-coach
+    env: docker
+    dockerfilePath: server/Dockerfile
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        scope: RUN_TIME
+      - key: REDIS_URL
+        scope: RUN_TIME
+      - key: JWT_SECRET
+        scope: RUN_TIME
+      - key: INVITE_STORE_PATH
+        scope: RUN_TIME
+      - key: INVITE_CODE
+        scope: RUN_TIME
+databases:
+  - name: iracing-db
+    plan: starter
